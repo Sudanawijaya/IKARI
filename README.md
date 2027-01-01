@@ -37,11 +37,21 @@ npm run dev
 
 Buka URL HTTPS dari Vite di browser. Tekan `Mulai AR` dan izinkan kamera serta lokasi. Model muncul dalam radius 50 meter dari lokasi yang tersedia.
 
-## Build
+## Pemeriksaan sebelum rilis
+
+Setelah `npm install`, jalankan kedua perintah dari direktori proyek.
 
 ```bash
+npm run typecheck
 npm run build
 ```
+
+[Konfigurasi TypeScript](tsconfig.json) membatasi pemeriksaan tipe ke `src/`. Skrip produksi yang dimuat langsung oleh [index.html](index.html) perlu diuji di perangkat. Periksa versi yang akan dirilis melalui HTTPS dengan langkah berikut.
+
+1. Tekan **Mulai AR** dan tolak akses kamera. Pastikan pengguna mendapat petunjuk untuk mengaktifkan izin kembali.
+2. Izinkan kamera dan lokasi, muat ulang halaman, lalu mulai AR. Periksa tampilan kamera dan status lokasi.
+3. Di tempat yang aman, uji satu titik dari `src/locations.ts` di dalam dan di luar radius 50 meter. Pastikan model muncul saat mendekat dan hilang saat menjauh.
+4. Uji fitur AI melalui server PHP dengan konfigurasi lokal. Server Vite sendiri hanya cukup untuk memeriksa sisi frontend.
 
 LocAR.js membutuhkan kamera, GPS, dan sensor orientasi perangkat. Browser mobile yang paling aman untuk dicoba adalah Chrome Android atau Safari iOS terbaru, melalui HTTPS.
 
